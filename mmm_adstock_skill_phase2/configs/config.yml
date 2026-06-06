@@ -1,0 +1,38 @@
+
+project:
+  name: "mmm_adstock_phase2"
+
+data:
+  input_path: "data/sample/sample_mmm_data.csv"
+  date_column: "week"
+
+decomposition:
+  enabled: true
+  method: "stl"
+  seasonal_period: 52
+
+adstock:
+  max_lag_weeks: 12
+  half_life_weeks:
+    - 1
+    - 2
+    - 4
+    - 6
+    - 8
+    - 10
+    - 12
+
+channels:
+  - tv_linear
+  - social_meta
+  - native
+  - podcasts
+  - affiliate
+
+outcomes:
+  - asset_inflows
+  - new_to_firm_households
+
+dashboard:
+  default_channel: "tv_linear"
+  default_outcome: "asset_inflows"
